@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person ❤️</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Elegant Google Fonts: Great Vibes (Script), Cormorant Garamond (Luxury Editorial Serif), Plus Jakarta Sans (Clean Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Romantic Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        roseBerry: '#6E1B36',
+                        deepRose: '#4D1125',
+                        blushRose: '#9E2A4E',
+                        pinkGlow: '#FF6B95',
+                        softPetal: '#FF8FA3',
+                        crimson: '#E11D48',
+                        champagne: '#FFE5EC',
+                        roseGold: '#FFD6E0',
+                    },
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ==========================================================================
+           WARM PINKISH-CRIMSON & ROSE-BERRY ROMANTIC STYLES
+           ========================================================================== */
+        body {
+            background: radial-gradient(circle at 18% 20%, rgba(255, 107, 149, 0.28) 0%, transparent 48%),
+                        radial-gradient(circle at 82% 78%, rgba(255, 143, 163, 0.25) 0%, transparent 52%),
+                        linear-gradient(135deg, #59152B 0%, #7A1F3D 45%, #8F2547 75%, #631730 100%);
+            color: #FFE5EC;
+            overflow-x: hidden;
+            min-height: 100vh;
+            user-select: none;
+        }
+
+        /* Ambient Floating Bokeh Circles & Petals Canvas */
+        #ambient-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Persistent Throbbing Heart Animation */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.26); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.2); }
+            70% { transform: scale(1); }
+        }
+
+        .throbbing-heart {
+            animation: heartbeat 1.45s infinite ease-in-out;
+            filter: drop-shadow(0 0 12px rgba(255, 107, 149, 0.75));
+        }
+
+        /* Subtle Floating Animation */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .float-gentle {
+            animation: gentleFloat 4.8s ease-in-out infinite;
+        }
+
+        /* Glowing Halo Ring around Hero Photo */
+        @keyframes pulseHalo {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 149, 0.45), 0 18px 40px rgba(45, 8, 20, 0.45); }
+            50% { box-shadow: 0 0 0 16px rgba(255, 107, 149, 0), 0 22px 50px rgba(45, 8, 20, 0.55); }
+        }
+
+        .photo-halo {
+            animation: pulseHalo 3s infinite;
+        }
+
+        /* 3D Tilt Portrait Container */
+        .tilt-frame {
+            transition: transform 0.18s ease-out;
+            transform-style: preserve-3d;
+        }
+
+        /* Page Transition Choreography */
+        .chapter-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(22px) scale(0.98);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .chapter-section.active {
+            display: flex;
+        }
+
+        .chapter-section.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Staggered Child Entrance */
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .chapter-section.visible .stagger-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .chapter-section.visible .stagger-1 { transition-delay: 0.08s; }
+        .chapter-section.visible .stagger-2 { transition-delay: 0.18s; }
+        .chapter-section.visible .stagger-3 { transition-delay: 0.28s; }
+        .chapter-section.visible .stagger-4 { transition-delay: 0.38s; }
+        .chapter-section.visible .stagger-5 { transition-delay: 0.48s; }
+
+        /* 3D Flip Cards for Chapter 2 */
+        .flip-card {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.72s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.25rem;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Polaroid Card Styling for Chapter 3 */
+        .polaroid-card {
+            background: linear-gradient(180deg, #FFF7F9 0%, #FFE8EE 100%);
+            padding: 10px 10px 22px 10px;
+            border-radius: 16px;
+            box-shadow: 0 14px 32px rgba(45, 8, 20, 0.38);
+            transition: all 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+            border: 1px solid rgba(255, 214, 224, 0.75);
+        }
+
+        .polaroid-card:hover {
+            transform: translateY(-10px) scale(1.04) rotate(0deg) !important;
+            box-shadow: 0 22px 44px rgba(255, 107, 149, 0.35);
+            z-index: 25;
+        }
+
+        .polaroid-active {
+            ring: 3px solid #FF6B95;
+            box-shadow: 0 0 0 3px #FF8FA3, 0 20px 42px rgba(255, 107, 149, 0.42);
+        }
+
+        /* Click-to-spawn floating heart & cursor trail */
+        .click-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: floatUpAndFade 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes floatUpAndFade {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.45) rotate(0deg);
+            }
+            40% {
+                opacity: 1;
+                transform: translate(-50%, -95px) scale(1.15) rotate(-10deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -185px) scale(0.85) rotate(12deg);
+            }
+        }
+
+        .cursor-sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #FFE5EC 0%, #FF6B95 70%, transparent 100%);
+            animation: sparkleFade 0.8s ease-out forwards;
+        }
+
+        @keyframes sparkleFade {
+            0% { opacity: 0.9; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -25px) scale(0.1); }
+        }
+
+        /* Warm Translucent Rose-Glass Surface */
+        .glass-card {
+            background: linear-gradient(145deg, rgba(112, 26, 54, 0.72) 0%, rgba(77, 17, 37, 0.78) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 214, 224, 0.28);
+            box-shadow: 0 24px 60px rgba(38, 6, 17, 0.45), inset 0 1px 0 rgba(255, 229, 236, 0.22);
+        }
+
+        /* Romantic Primary Button */
+        .btn-romantic {
+            background: linear-gradient(135deg, #FF4D79 0%, #D91E4E 100%);
+            color: #FFF5F7;
+            border: 1px solid rgba(255, 214, 224, 0.4);
+            box-shadow: 0 10px 28px rgba(225, 29, 72, 0.42);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .btn-romantic:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 15px 35px rgba(255, 107, 149, 0.55);
+        }
+
+        .btn-romantic:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* Wax Seal & Heartbeat Orb Glow */
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 0 16px rgba(255, 107, 149, 0.45); }
+            50% { box-shadow: 0 0 30px rgba(255, 143, 163, 0.8); }
+        }
+
+        .wax-seal {
+            animation: glowPulse 2.4s infinite;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-pinkGlow selection:text-deepRose">
+
+    <!-- ======================================================================
+         AMBIENT FLOATING PINKISH-CRIMSON BOKEH CIRCLES & PETALS CANVAS
+         ====================================================================== -->
+    <canvas id="ambient-canvas"></canvas>
+
+    <!-- ======================================================================
+         PERSISTENT TOP BAR: THROBBING HEART + CHAPTER DOTS + LOVE COUNTER
+         ====================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 px-4 py-3 sm:px-8 flex items-center justify-between pointer-events-none">
+        <!-- Persistent Throbbing Heart Badge -->
+        <div class="pointer-events-auto flex items-center gap-2.5 bg-deepRose/75 backdrop-blur-md px-3.5 py-2 rounded-full shadow-md border border-roseGold/30">
+            <div class="throbbing-heart text-pinkGlow text-xl sm:text-2xl flex items-center justify-center" title="My heart beats for you">
+                <i class="fa-solid fa-heart"></i>
+            </div>
+            <span class="font-serif italic text-xs sm:text-sm text-champagne font-semibold tracking-wide">
+                Always Yours, Betu
+            </span>
+        </div>
+
+        <!-- Chapter Progress Dots -->
+        <nav aria-label="Chapter Navigation" class="pointer-events-auto flex items-center gap-2 bg-deepRose/75 backdrop-blur-md px-4 py-2 rounded-full shadow-md border border-roseGold/30">
+            <button onclick="goToPage(1)" class="nav-dot w-2.5 h-2.5 rounded-full bg-pinkGlow transition-all duration-300" data-page="1" title="Chapter 1: Hey My Betu"></button>
+            <button onclick="goToPage(2)" class="nav-dot w-2.5 h-2.5 rounded-full bg-roseGold/35 hover:bg-roseGold/70 transition-all duration-300" data-page="2" title="Chapter 2: Why You Are Precious"></button>
+            <button onclick="goToPage(3)" class="nav-dot w-2.5 h-2.5 rounded-full bg-roseGold/35 hover:bg-roseGold/70 transition-all duration-300" data-page="3" title="Chapter 3: What You Mean To Me"></button>
+            <button onclick="goToPage(4)" class="nav-dot w-2.5 h-2.5 rounded-full bg-roseGold/35 hover:bg-roseGold/70 transition-all duration-300" data-page="4" title="Chapter 4: Open When..."></button>
+            <button onclick="goToPage(5)" class="nav-dot w-2.5 h-2.5 rounded-full bg-roseGold/35 hover:bg-roseGold/70 transition-all duration-300" data-page="5" title="Chapter 5: Thank You, My Betu"></button>
+        </nav>
+
+        <!-- Interactive Love Counter -->
+        <div class="pointer-events-auto hidden sm:flex items-center gap-2 bg-deepRose/75 backdrop-blur-md px-3.5 py-2 rounded-full shadow-md border border-roseGold/30 text-xs font-medium text-champagne" title="Tap anywhere on the screen to send hearts!">
+            <i class="fa-solid fa-sparkles text-softPetal"></i>
+            <span>Hearts Sent: <strong id="heart-counter" class="text-pinkGlow font-bold">1</strong></span>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         MAIN MULTI-PAGE CONTAINER
+         ====================================================================== -->
+    <main class="relative min-h-screen flex flex-col justify-center items-center px-4 pt-20 pb-12 sm:px-6 lg:px-8">
+
+        <!-- ==================================================================
+             CHAPTER 1: GRAND OPENING & SWEET GREETING
+             ================================================================== -->
+        <section id="page-1" class="chapter-section active visible w-full max-w-2xl flex-col items-center text-center">
+            <div class="glass-card rounded-3xl p-7 sm:p-11 w-full relative overflow-hidden">
+                <!-- Decorative soft rose-pink glows -->
+                <div class="absolute -top-20 -right-20 w-56 h-56 bg-pinkGlow/25 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-20 -left-20 w-56 h-56 bg-softPetal/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                <!-- Romantic Eyebrow -->
+                <div class="stagger-item stagger-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-roseGold/30 text-roseGold text-xs font-semibold uppercase tracking-widest mb-5">
+                    <i class="fa-solid fa-heart text-[10px] text-pinkGlow"></i>
+                    <span>Just For You</span>
+                    <i class="fa-solid fa-heart text-[10px] text-pinkGlow"></i>
+                </div>
+
+                <!-- ============================================================
+                     [CUSTOMIZE PHOTO 1]: Replace the 'src' URL below with her photo!
+                     ============================================================ -->
+                <div id="hero-tilt-frame" class="stagger-item stagger-2 tilt-frame relative mx-auto w-40 h-40 sm:w-48 sm:h-48 mb-6 float-gentle">
+                    <div class="w-full h-full rounded-full p-1.5 bg-gradient-to-tr from-pinkGlow via-roseGold to-softPetal photo-halo">
+                        <img 
+                            src="my love.jpg" 
+                            onerror="this.src='https://placehold.co/400x400/7A1F3D/FFE5EC?text=My+Betu'"
+                            alt="My Beautiful Betu" 
+                            class="w-full h-full object-cover rounded-full border-4 border-deepRose"
+                        >
+                    </div>
+                    <!-- Floating mini heart badge on photo -->
+                    <div class="absolute bottom-1 right-2 bg-deepRose w-10 h-10 rounded-full flex items-center justify-center shadow-lg border border-roseGold/50 throbbing-heart text-pinkGlow">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                </div>
+
+                <!-- Personalized Greeting -->
+                <h1 class="stagger-item stagger-3 font-script text-5xl sm:text-6xl text-champagne mb-3 drop-shadow">
+                    Hey my love, my Betu...
+                </h1>
+
+                <h2 class="stagger-item stagger-3 font-serif italic text-lg sm:text-2xl font-medium text-roseGold mb-4">
+                    My favorite person, my first true love, and the greatest blessing in my life.
+                </h2>
+
+                <!-- Sweet Opening Note -->
+                <p class="stagger-item stagger-4 text-sm sm:text-base text-champagne/90 leading-relaxed max-w-lg mx-auto mb-8">
+                    Every single moment with you feels like home. Before you go about your day, take a little pause and let me remind you just how deeply adored, cherished, and special you are to me.
+                </p>
+
+                <!-- Action Button to Chapter 2 -->
+                <div class="stagger-item stagger-5 flex flex-col items-center gap-3">
+                    <button onclick="goToPage(2)" class="btn-romantic px-8 py-4 rounded-full font-semibold text-base sm:text-lg flex items-center gap-3 cursor-pointer">
+                        <span>Begin Our Story</span>
+                        <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </button>
+                    <span class="text-xs text-roseGold/75 italic">
+                        (Tap anywhere on the screen anytime to send little hearts ✨)
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             CHAPTER 2: WHY YOU ARE SO PRECIOUS (6 INTERACTIVE FLIP CARDS)
+             ================================================================== -->
+        <section id="page-2" class="chapter-section w-full max-w-4xl flex-col items-center text-center">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 w-full">
+                
+                <!-- Header -->
+                <div class="stagger-item stagger-1 mb-7">
+                    <span class="text-xs font-bold uppercase tracking-widest text-softPetal">Chapter II</span>
+                    <h2 class="font-script text-4xl sm:text-5xl text-champagne mt-1">
+                        Why You Are So Precious To Me
+                    </h2>
+                    <p class="text-xs sm:text-sm text-roseGold/85 mt-1">
+                        Tap each card below to reveal all the little things I adore about you ✨
+                    </p>
+                </div>
+
+                <!-- 6 Interactive 3D Flip Cards -->
+                <div class="stagger-item stagger-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mb-8">
+                    
+                    <!-- Card 1: Gentle Kindness (User's customized sentiment) -->
+                    <div class="flip-card h-48 sm:h-52" onclick="this.classList.toggle('flipped'); spawnBurst(event)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-white/10 border border-roseGold/30 p-5 flex flex-col items-center justify-center shadow-md hover:bg-white/15 transition">
+                                <div class="w-12 h-12 rounded-full bg-pinkGlow/20 border border-pinkGlow/40 text-roseGold flex items-center justify-center text-xl mb-3">
+                                    <i class="fa-solid fa-hand-holding-heart"></i>
+                                </div>
+                                <h3 class="font-serif font-semibold text-lg text-champagne">Gentle Kindness</h3>
+                                <span class="text-xs text-softPetal mt-2 font-medium">Tap to flip <i class="fa-solid fa-rotate ml-1"></i></span>
+                            </div>
+                            <div class="flip-card-back bg-gradient-to-br from-pinkGlow to-crimson text-white p-5 flex flex-col items-center justify-center shadow-lg border border-roseGold/40">
+                                <p class="font-serif italic text-xs sm:text-sm leading-relaxed">
+                                    "The softness and patience in the way you care for me make you truly special to me—your love comforts and heals me in ways words can barely capture."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Every Side of You (User's customized sentiment replacing Pure Heart) -->
+                    <div class="flip-card h-48 sm:h-52" onclick="this.classList.toggle('flipped'); spawnBurst(event)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-white/10 border border-roseGold/30 p-5 flex flex-col items-center justify-center shadow-md hover:bg-white/15 transition">
+                                <div class="w-12 h-12 rounded-full bg-pinkGlow/20 border border-pinkGlow/40 text-roseGold flex items-center justify-center text-xl mb-3">
+                                    <i class="fa-solid fa-heart-pulse"></i>
+                                </div>
+                                <h3 class="font-serif font-semibold text-lg text-champagne">Every Side of You</h3>
+                                <span class="text-xs text-softPetal mt-2 font-medium">Tap to flip <i class="fa-solid fa-rotate ml-1"></i></span>
+                            </div>
+                            <div class="flip-card-back bg-gradient-to-br from-pinkGlow to-crimson text-white p-5 flex flex-col items-center justify-center shadow-lg border border-roseGold/40">
+                                <p class="font-serif italic text-xs sm:text-sm leading-relaxed">
+                                    "Your smile, your cute anger, your little moments of jealousy—I adore every single emotion of yours. I love teasing you,playing scenarios with you, surprising you, and seeing you genuinely happy."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Your Radiant Smile -->
+                    <div class="flip-card h-48 sm:h-52" onclick="this.classList.toggle('flipped'); spawnBurst(event)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-white/10 border border-roseGold/30 p-5 flex flex-col items-center justify-center shadow-md hover:bg-white/15 transition">
+                                <div class="w-12 h-12 rounded-full bg-pinkGlow/20 border border-pinkGlow/40 text-roseGold flex items-center justify-center text-xl mb-3">
+                                    <i class="fa-solid fa-face-smile-beam"></i>
+                                </div>
+                                <h3 class="font-serif font-semibold text-lg text-champagne">Your Radiant Smile</h3>
+                                <span class="text-xs text-softPetal mt-2 font-medium">Tap to flip <i class="fa-solid fa-rotate ml-1"></i></span>
+                            </div>
+                            <div class="flip-card-back bg-gradient-to-br from-pinkGlow to-crimson text-white p-5 flex flex-col items-center justify-center shadow-lg border border-roseGold/40">
+                                <p class="font-serif italic text-xs sm:text-sm leading-relaxed">
+                                    "The way your smile lights up everything around you and instantly melts away every worry on my mind, you have seen me melt whenever "
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Effortless Beauty -->
+                    <div class="flip-card h-48 sm:h-52" onclick="this.classList.toggle('flipped'); spawnBurst(event)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-white/10 border border-roseGold/30 p-5 flex flex-col items-center justify-center shadow-md hover:bg-white/15 transition">
+                                <div class="w-12 h-12 rounded-full bg-pinkGlow/20 border border-pinkGlow/40 text-roseGold flex items-center justify-center text-xl mb-3">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                </div>
+                                <h3 class="font-serif font-semibold text-lg text-champagne">Effortless Beauty</h3>
+                                <span class="text-xs text-softPetal mt-2 font-medium">Tap to flip <i class="fa-solid fa-rotate ml-1"></i></span>
+                            </div>
+                            <div class="flip-card-back bg-gradient-to-br from-pinkGlow to-crimson text-white p-5 flex flex-col items-center justify-center shadow-lg border border-roseGold/40">
+                                <p class="font-serif italic text-xs sm:text-sm leading-relaxed">
+                                    "Inside and out, your grace, warmth, and natural charm leave me completely in awe every single day, you excite me, make me go crazy every second."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 5: Your Warmth -->
+                    <div class="flip-card h-48 sm:h-52" onclick="this.classList.toggle('flipped'); spawnBurst(event)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-white/10 border border-roseGold/30 p-5 flex flex-col items-center justify-center shadow-md hover:bg-white/15 transition">
+                                <div class="w-12 h-12 rounded-full bg-pinkGlow/20 border border-pinkGlow/40 text-roseGold flex items-center justify-center text-xl mb-3">
+                                    <i class="fa-solid fa-sun"></i>
+                                </div>
+                                <h3 class="font-serif font-semibold text-lg text-champagne">Your Warmth</h3>
+                                <span class="text-xs text-softPetal mt-2 font-medium">Tap to flip <i class="fa-solid fa-rotate ml-1"></i></span>
+                            </div>
+                            <div class="flip-card-back bg-gradient-to-br from-pinkGlow to-crimson text-white p-5 flex flex-col items-center justify-center shadow-lg border border-roseGold/40">
+                                <p class="font-serif italic text-xs sm:text-sm leading-relaxed">
+                                    "Being close to you—even just hearing your voice—feels like the safest, sweetest place in the entire world I love our calls, gossips, i feel empty without talking to you any day."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 6: Your Rare Soul -->
+                    <div class="flip-card h-48 sm:h-52" onclick="this.classList.toggle('flipped'); spawnBurst(event)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-white/10 border border-roseGold/30 p-5 flex flex-col items-center justify-center shadow-md hover:bg-white/15 transition">
+                                <div class="w-12 h-12 rounded-full bg-pinkGlow/20 border border-pinkGlow/40 text-roseGold flex items-center justify-center text-xl mb-3">
+                                    <i class="fa-solid fa-gem"></i>
+                                </div>
+                                <h3 class="font-serif font-semibold text-lg text-champagne">One In A Billion</h3>
+                                <span class="text-xs text-softPetal mt-2 font-medium">Tap to flip <i class="fa-solid fa-rotate ml-1"></i></span>
+                            </div>
+                            <div class="flip-card-back bg-gradient-to-br from-pinkGlow to-crimson text-white p-5 flex flex-col items-center justify-center shadow-lg border border-roseGold/40">
+                                <p class="font-serif italic text-xs sm:text-sm leading-relaxed">
+                                    "There is nobody else like you anywhere. Out of everyone in this world, my heart only ever wants you."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Navigation Footer -->
+                <div class="stagger-item stagger-3 flex items-center justify-between pt-2">
+                    <button onclick="goToPage(1)" class="px-5 py-2.5 rounded-full text-sm font-semibold text-roseGold/85 hover:text-champagne hover:bg-white/10 transition cursor-pointer">
+                        <i class="fa-solid fa-arrow-left mr-1.5"></i> Back
+                    </button>
+                    <button onclick="goToPage(3)" class="btn-romantic px-7 py-3.5 rounded-full font-semibold text-sm sm:text-base flex items-center gap-2.5 cursor-pointer">
+                        <span>What You Mean To Me</span>
+                        <i class="fa-solid fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             CHAPTER 3: WHAT YOU MEAN TO ME (4 POLAROID CARDS + SHUFFLE)
+             ================================================================== -->
+        <section id="page-3" class="chapter-section w-full max-w-5xl flex-col items-center text-center">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 w-full">
+                
+                <div class="stagger-item stagger-1 mb-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-softPetal">Chapter III</span>
+                    <h2 class="font-script text-4xl sm:text-5xl text-champagne mt-1">
+                        What You Mean To Me
+                    </h2>
+                    <p class="text-xs sm:text-sm text-roseGold/85 max-w-xl mx-auto mt-1">
+                        Tap any photo card or shuffle through our little moments ✨
+                    </p>
+                </div>
+
+                <!-- 4 Polaroid Memory Cards -->
+                <div class="stagger-item stagger-2 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-6 px-1">
+                    
+                    <!-- Polaroid 1: Favorite Smile -->
+                    <!-- [CUSTOMIZE PHOTO 2]: Replace 'src' with a photo of her smiling -->
+                    <div id="polaroid-0" class="polaroid-card sm:-rotate-2 cursor-pointer polaroid-active" onclick="selectMemory(0, this)">
+                        <div class="aspect-square overflow-hidden rounded-xl mb-2.5 bg-roseGold/20">
+                            <img 
+                                src="favourate_smile.jpg" 
+                                onerror="this.src='https://placehold.co/400x400/7A1F3D/FFE5EC?text=Favorite+Smile'"
+                                alt="Favorite Smile" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <p class="font-script text-xl sm:text-2xl text-crimson">Favorite Smile</p>
+                        <p class="text-[11px] text-deepRose/75 font-medium">Tap to read</p>
+                    </div>
+
+                    <!-- Polaroid 2: Safe Haven -->
+                    <!-- [CUSTOMIZE PHOTO 3]: Replace 'src' with a cherished photo -->
+                    <div id="polaroid-1" class="polaroid-card sm:rotate-1 cursor-pointer" onclick="selectMemory(1, this)">
+                        <div class="aspect-square overflow-hidden rounded-xl mb-2.5 bg-roseGold/20">
+                            <img 
+                                src="safe_haven.jpg" 
+                                onerror="this.src='https://placehold.co/400x400/7A1F3D/FFE5EC?text=Safe+Haven'"
+                                alt="Safe Haven" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <p class="font-script text-xl sm:text-2xl text-crimson">Safe Haven</p>
+                        <p class="text-[11px] text-deepRose/75 font-medium">Tap to read</p>
+                    </div>
+
+                    <!-- Polaroid 3: Pure Magic -->
+                    <!-- [CUSTOMIZE PHOTO 4]: Replace 'src' with another favorite photo -->
+                    <div id="polaroid-2" class="polaroid-card sm:-rotate-1 cursor-pointer" onclick="selectMemory(2, this)">
+                        <div class="aspect-square overflow-hidden rounded-xl mb-2.5 bg-roseGold/20">
+                            <img 
+                                src="pure_magic.jpg" 
+                                onerror="this.src='https://placehold.co/400x400/7A1F3D/FFE5EC?text=Pure+Magic'"
+                                alt="Pure Magic" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <p class="font-script text-xl sm:text-2xl text-crimson">Pure Magic</p>
+                        <p class="text-[11px] text-deepRose/75 font-medium">Tap to read</p>
+                    </div>
+
+                    <!-- Polaroid 4: My Best Friend -->
+                    <!-- [CUSTOMIZE PHOTO 5]: Replace 'src' with another favorite photo -->
+                    <div id="polaroid-3" class="polaroid-card sm:rotate-2 cursor-pointer" onclick="selectMemory(3, this)">
+                        <div class="aspect-square overflow-hidden rounded-xl mb-2.5 bg-roseGold/20">
+                            <img 
+                                src="my_best_friend.jpg" 
+                                onerror="this.src='https://placehold.co/400x400/7A1F3D/FFE5EC?text=My+Wifey'"
+                                alt="My Wifey & Best Friend" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <p class="font-script text-xl sm:text-2xl text-crimson">My Wifey & Best Friend</p>
+                        <p class="text-[11px] text-deepRose/75 font-medium">Tap to read</p>
+                    </div>
+                </div>
+
+                <!-- Dynamic Polaroid Caption Box + Shuffle Button -->
+                <div id="memory-note-box" class="stagger-item stagger-3 bg-white/10 border border-roseGold/30 rounded-2xl p-4 sm:p-5 mb-5 max-w-2xl mx-auto transition-all duration-300">
+                    <div class="flex items-center justify-between gap-3 mb-2">
+                        <span id="memory-note-title" class="text-xs font-bold uppercase tracking-wider text-softPetal">Favorite Smile</span>
+                        <button onclick="shuffleMemory()" class="text-xs bg-white/15 hover:bg-white/25 text-champagne px-3 py-1 rounded-full transition cursor-pointer flex items-center gap-1.5">
+                            <i class="fa-solid fa-shuffle text-[10px]"></i> Next Memory
+                        </button>
+                    </div>
+                    <p id="memory-note-text" class="font-serif italic text-sm sm:text-base text-champagne">
+                        "Your smile makes me smile and blush—I am honestly crazy for your smile."
+                    </p>
+                </div>
+
+                <!-- Highlighted Wifey / Best Friend Centerpiece Quote -->
+                <div class="stagger-item stagger-4 bg-gradient-to-r from-pinkGlow/20 via-crimson/25 to-pinkGlow/20 border border-roseGold/35 rounded-2xl p-4 sm:p-5 mb-7 max-w-2xl mx-auto">
+                    <p class="font-serif italic text-base sm:text-lg text-roseGold font-medium">
+                        “You aren’t just my wifey—you are my love, my best friend, and my favorite person to share this entire life with.”
+                    </p>
+                </div>
+
+                <!-- Navigation Footer -->
+                <div class="stagger-item stagger-5 flex items-center justify-between">
+                    <button onclick="goToPage(2)" class="px-5 py-2.5 rounded-full text-sm font-semibold text-roseGold/85 hover:text-champagne hover:bg-white/10 transition cursor-pointer">
+                        <i class="fa-solid fa-arrow-left mr-1.5"></i> Back
+                    </button>
+                    <button onclick="goToPage(4)" class="btn-romantic px-7 py-3.5 rounded-full font-semibold text-sm sm:text-base flex items-center gap-2.5 cursor-pointer">
+                        <span>Open When Letters</span>
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             CHAPTER 4: 3 WAX-SEALED "OPEN WHEN..." LETTERS + HEARTBEAT ORB
+             ================================================================== -->
+        <section id="page-4" class="chapter-section w-full max-w-4xl flex-col items-center text-center">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 w-full">
+                
+                <div class="stagger-item stagger-1 mb-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-softPetal">Chapter IV</span>
+                    <h2 class="font-script text-4xl sm:text-5xl text-champagne mt-1">
+                        Little Letters For Your Heart
+                    </h2>
+                    <p class="text-xs sm:text-sm text-roseGold/85 mt-1">
+                        Tap any wax seal to open a note whenever you need me 💌
+                    </p>
+                </div>
+
+                <!-- 3 Wax-Sealed "Open When..." Envelopes -->
+                <div class="stagger-item stagger-2 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 mb-8 text-left">
+                    
+                    <!-- Envelope 1: Open when you miss me -->
+                    <div onclick="toggleEnvelope(this, event)" class="envelope-card bg-white/10 border border-roseGold/30 rounded-2xl p-5 cursor-pointer hover:bg-white/15 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold uppercase tracking-wider text-softPetal">Letter 01</span>
+                                <div class="wax-seal w-9 h-9 rounded-full bg-gradient-to-br from-pinkGlow to-crimson flex items-center justify-center text-white text-sm shadow">
+                                    <i class="fa-solid fa-heart"></i>
+                                </div>
+                            </div>
+                            <h3 class="font-serif font-semibold text-lg text-champagne mb-2">
+                                Open when you miss me
+                            </h3>
+                            <p class="envelope-hint text-xs text-roseGold/75 italic">
+                                Tap to break the wax seal...
+                            </p>
+                            <p class="envelope-body hidden font-serif italic text-xs sm:text-sm text-champagne/95 leading-relaxed pt-2 border-t border-roseGold/20 mt-2">
+                                "Close your eyes and take a deep breath—know that I am always right there with you, and my heart is beating right beside yours. Text or call me anytime, I’m always yours."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Envelope 2: Open when you've had a long day -->
+                    <div onclick="toggleEnvelope(this, event)" class="envelope-card bg-white/10 border border-roseGold/30 rounded-2xl p-5 cursor-pointer hover:bg-white/15 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold uppercase tracking-wider text-softPetal">Letter 02</span>
+                                <div class="wax-seal w-9 h-9 rounded-full bg-gradient-to-br from-pinkGlow to-crimson flex items-center justify-center text-white text-sm shadow">
+                                    <i class="fa-solid fa-moon"></i>
+                                </div>
+                            </div>
+                            <h3 class="font-serif font-semibold text-lg text-champagne mb-2">
+                                Open when you had a long day
+                            </h3>
+                            <p class="envelope-hint text-xs text-roseGold/75 italic">
+                                Tap to break the wax seal...
+                            </p>
+                            <p class="envelope-body hidden font-serif italic text-xs sm:text-sm text-champagne/95 leading-relaxed pt-2 border-t border-roseGold/20 mt-2">
+                                "You work so hard and carry so much with grace. I love listening to you, hearing about everything on your mind, and talking through your problems with you—you deserve all the love and care in the world."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Envelope 3: Open when you doubt yourself -->
+                    <div onclick="toggleEnvelope(this, event)" class="envelope-card bg-white/10 border border-roseGold/30 rounded-2xl p-5 cursor-pointer hover:bg-white/15 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold uppercase tracking-wider text-softPetal">Letter 03</span>
+                                <div class="wax-seal w-9 h-9 rounded-full bg-gradient-to-br from-pinkGlow to-crimson flex items-center justify-center text-white text-sm shadow">
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <h3 class="font-serif font-semibold text-lg text-champagne mb-2">
+                                Open when you doubt yourself
+                            </h3>
+                            <p class="envelope-hint text-xs text-roseGold/75 italic">
+                                Tap to break the wax seal...
+                            </p>
+                            <p class="envelope-body hidden font-serif italic text-xs sm:text-sm text-champagne/95 leading-relaxed pt-2 border-t border-roseGold/20 mt-2">
+                                "I admire you endlessly—you are my true inspiration in both my professional and personal life. Always remember there is someone who loves you, cares for you, and always wants the very best for you."
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Interactive Press & Hold Heartbeat Orb Meter -->
+                <div class="stagger-item stagger-3 bg-white/10 border border-roseGold/25 rounded-2xl p-5 mb-7 max-w-md mx-auto">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-roseGold mb-3">
+                        Press & Hold To Feel My Heartbeat For You
+                    </p>
+                    <button 
+                        id="heartbeat-orb"
+                        onmousedown="startHoldHeart()" 
+                        onmouseup="stopHoldHeart()" 
+                        onmouseleave="stopHoldHeart()"
+                        ontouchstart="startHoldHeart(event)" 
+                        ontouchend="stopHoldHeart()"
+                        class="wax-seal w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-crimson to-pinkGlow text-white text-3xl flex items-center justify-center shadow-lg active:scale-95 transition transform cursor-pointer select-none"
+                    >
+                        <i class="fa-solid fa-heart throbbing-heart"></i>
+                    </button>
+                    <div class="w-full bg-deepRose/80 h-2.5 rounded-full overflow-hidden mt-4 border border-roseGold/20">
+                        <div id="heart-meter-bar" class="bg-gradient-to-r from-softPetal to-pinkGlow h-full w-0 transition-all duration-100"></div>
+                    </div>
+                    <p id="heart-meter-status" class="text-xs text-champagne/85 mt-2 font-medium">
+                        Hold the heart orb to fill it with love (0%)
+                    </p>
+                </div>
+
+                <!-- Navigation Footer -->
+                <div class="stagger-item stagger-4 flex items-center justify-between">
+                    <button onclick="goToPage(3)" class="px-5 py-2.5 rounded-full text-sm font-semibold text-roseGold/85 hover:text-champagne hover:bg-white/10 transition cursor-pointer">
+                        <i class="fa-solid fa-arrow-left mr-1.5"></i> Back
+                    </button>
+                    <button onclick="goToPage(5)" class="btn-romantic px-7 py-3.5 rounded-full font-semibold text-sm sm:text-base flex items-center gap-2.5 cursor-pointer">
+                        <span>My Thank You Note</span>
+                        <i class="fa-solid fa-sparkles"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             CHAPTER 5: GRATITUDE & FOREVER TRIBUTE ("THANK YOU, MY BETU")
+             ================================================================== -->
+        <section id="page-5" class="chapter-section w-full max-w-3xl flex-col items-center text-center">
+            <div class="glass-card rounded-3xl p-7 sm:p-11 w-full relative overflow-hidden">
+                
+                <div class="stagger-item stagger-1 mb-5">
+                    <span class="text-xs font-bold uppercase tracking-widest text-softPetal">Chapter V</span>
+                    <h2 class="font-script text-5xl sm:text-6xl text-champagne mt-1">
+                        Thank You, My Betu
+                    </h2>
+                </div>
+
+                <!-- ============================================================
+                     [CUSTOMIZE PHOTO 6]: Replace 'src' with your favorite couple photo!
+                     ============================================================ -->
+                <div class="stagger-item stagger-2 mx-auto w-36 h-36 sm:w-44 sm:h-44 mb-6 rounded-2xl p-1.5 bg-gradient-to-tr from-pinkGlow via-roseGold to-softPetal shadow-xl rotate-1">
+                    <img 
+                        src="my_betu.jpg" 
+                        onerror="this.src='https://placehold.co/400x400/7A1F3D/FFE5EC?text=Us+Together'"
+                        alt="Us Together" 
+                        class="w-full h-full object-cover rounded-xl border-2 border-deepRose"
+                    >
+                </div>
+
+                <!-- Personalized Gratitude Letter -->
+                <div class="stagger-item stagger-3 bg-white/10 border border-roseGold/30 rounded-2xl p-6 sm:p-8 text-left space-y-4 text-sm sm:text-base text-champagne/95 leading-relaxed mb-7">
+                    <p>
+                        Thank you for all the quiet, thoughtful ways you take care of me—I truly see and cherish every single effort you make. Thank you for always listening when I need someone, for loving me with so much patience, and for standing by me with so much love despite the distance between us.
+                    </p>
+                    <p>
+                        Thank you for your thoughtful gift—others might think of it as unusual or quirky, but to me it is the sweetest thing in the world. I was genuinely overwhelmed by that feeling; I have never had someone think that deeply and lovingly about me.
+                    </p>
+                    <p>
+                        I know I might make many mistakes along the way, and I’m still learning every day, but one thing will never change—I will always love you endlessly, because you are my Betu.
+                    </p>
+                    <p class="font-serif italic font-semibold text-roseGold text-base sm:text-lg pt-1">
+                        I never take a single moment with you for granted. You make my life brighter, softer, and infinitely happier just by being in it.
+                    </p>
+                </div>
+
+                <!-- Celebration Shower Button & Replay -->
+                <div class="stagger-item stagger-4 flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
+                    <button onclick="triggerHeartShower()" class="btn-romantic px-8 py-4 rounded-full font-semibold text-base flex items-center gap-2.5 cursor-pointer">
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Shower Her With Love!</span>
+                    </button>
+                    
+                    <button onclick="goToPage(1)" class="px-6 py-3.5 rounded-full border border-roseGold/40 text-champagne font-semibold text-sm hover:bg-white/10 transition cursor-pointer flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>Read From Start</span>
+                    </button>
+                </div>
+
+                <!-- [CUSTOMIZE SIGNATURE]: Replace "[Your Name]" with your name/nickname -->
+                <div class="stagger-item stagger-5 pt-4 border-t border-roseGold/25">
+                    <p class="font-script text-3xl sm:text-4xl text-roseGold">
+                        Forever yours ❤️
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ======================================================================
+         INTERACTIVE JAVASCRIPT (NAVIGATION, POLAROIDS, ENVELOPES, BOKEH CIRCLES)
+         ====================================================================== -->
+    <script>
+        // ------------------------------------------------------------------
+        // 1. MULTI-PAGE NAVIGATION CONTROLLER
+        // ------------------------------------------------------------------
+        let currentPage = 1;
+        const totalPages = 5;
+
+        function goToPage(pageNumber) {
+            if (pageNumber < 1 || pageNumber > totalPages || pageNumber === currentPage) return;
+
+            const oldSection = document.getElementById(`page-${currentPage}`);
+            const newSection = document.getElementById(`page-${pageNumber}`);
+
+            oldSection.classList.remove('visible');
+            
+            setTimeout(() => {
+                oldSection.classList.remove('active');
+                newSection.classList.add('active');
+                
+                void newSection.offsetWidth;
+                newSection.classList.add('visible');
+                
+                currentPage = pageNumber;
+                updateNavDots();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                if (pageNumber === 5) {
+                    setTimeout(triggerHeartShower, 400);
+                }
+            }, 350);
+        }
+
+        function updateNavDots() {
+            const dots = document.querySelectorAll('.nav-dot');
+            dots.forEach(dot => {
+                const dotPage = parseInt(dot.getAttribute('data-page'), 10);
+                if (dotPage === currentPage) {
+                    dot.classList.remove('bg-roseGold/35', 'w-2.5');
+                    dot.classList.add('bg-pinkGlow', 'w-6');
+                } else {
+                    dot.classList.remove('bg-pinkGlow', 'w-6');
+                    dot.classList.add('bg-roseGold/35', 'w-2.5');
+                }
+            });
+        }
+        updateNavDots();
+
+        // ------------------------------------------------------------------
+        // 2. CHAPTER 1: 3D MOUSE-TILT PORTRAIT FRAME
+        // ------------------------------------------------------------------
+        const tiltFrame = document.getElementById('hero-tilt-frame');
+        if (tiltFrame) {
+            document.addEventListener('mousemove', (e) => {
+                if (currentPage !== 1) return;
+                const rect = tiltFrame.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                const deltaX = (e.clientX - centerX) / 25;
+                const deltaY = (e.clientY - centerY) / 25;
+                const clampedX = Math.max(-12, Math.min(12, deltaX));
+                const clampedY = Math.max(-12, Math.min(12, deltaY));
+                tiltFrame.style.transform = `perspective(700px) rotateY(${clampedX}deg) rotateX(${-clampedY}deg)`;
+            });
+        }
+
+        // ------------------------------------------------------------------
+        // 3. CHAPTER 3: POLAROID MEMORY SELECTOR & SHUFFLE
+        // ------------------------------------------------------------------
+        let currentMemoryIndex = 0;
+        const memories = [
+            {
+                title: 'Favorite Smile',
+                text: '"Your smile makes me smile and blush—I am honestly crazy for your smile."'
+            },
+            {
+                title: 'Safe Haven',
+                text: '"Seeing you and staying by your side calms me completely, takes away all my anxiety, and makes me feel like together we can conquer anything."'
+            },
+            {
+                title: 'Pure Magic',
+                text: '"There is a quiet magic in everything you do—you effortlessly make me the happiest version of myself."'
+            },
+            {
+                title: 'My Best Friend',
+                text: '"Every single day with you feels like a gift, and sharing my life with you is my greatest joy."'
+            }
+        ];
+
+        function selectMemory(index, cardElement) {
+            currentMemoryIndex = index;
+            const noteBox = document.getElementById('memory-note-box');
+            const noteTitle = document.getElementById('memory-note-title');
+            const noteText = document.getElementById('memory-note-text');
+
+            document.querySelectorAll('.polaroid-card').forEach(c => c.classList.remove('polaroid-active'));
+            if (cardElement) cardElement.classList.add('polaroid-active');
+            
+            noteBox.style.transform = 'scale(0.98)';
+            noteBox.style.opacity = '0.6';
+            
+            setTimeout(() => {
+                noteTitle.textContent = memories[index].title;
+                noteText.textContent = memories[index].text;
+                noteBox.style.transform = 'scale(1)';
+                noteBox.style.opacity = '1';
+            }, 160);
+
+            if (cardElement) {
+                const rect = cardElement.getBoundingClientRect();
+                spawnHeartAt(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            }
+        }
+
+        function shuffleMemory() {
+            const nextIdx = (currentMemoryIndex + 1) % memories.length;
+            const nextCard = document.getElementById(`polaroid-${nextIdx}`);
+            selectMemory(nextIdx, nextCard);
+        }
+
+        // ------------------------------------------------------------------
+        // 4. CHAPTER 4: WAX-SEALED ENVELOPES & HEARTBEAT HOLD ORB
+        // ------------------------------------------------------------------
+        function toggleEnvelope(card, event) {
+            const body = card.querySelector('.envelope-body');
+            const hint = card.querySelector('.envelope-hint');
+            const isHidden = body.classList.contains('hidden');
+
+            if (isHidden) {
+                body.classList.remove('hidden');
+                hint.classList.add('hidden');
+                card.classList.add('bg-white/20', 'border-pinkGlow/60');
+                spawnBurst(event);
+            } else {
+                body.classList.add('hidden');
+                hint.classList.remove('hidden');
+                card.classList.remove('bg-white/20', 'border-pinkGlow/60');
+            }
+        }
+
+        let holdInterval = null;
+        let holdProgress = 0;
+
+        function startHoldHeart(e) {
+            if (e) e.preventDefault();
+            if (holdInterval) return;
+
+            holdInterval = setInterval(() => {
+                holdProgress = Math.min(100, holdProgress + 4);
+                updateHeartMeter();
+
+                if (holdProgress >= 100) {
+                    clearInterval(holdInterval);
+                    holdInterval = null;
+                    triggerHeartShower();
+                }
+            }, 55);
+        }
+
+        function stopHoldHeart() {
+            if (holdInterval) {
+                clearInterval(holdInterval);
+                holdInterval = null;
+            }
+            if (holdProgress < 100) {
+                holdProgress = 0;
+                updateHeartMeter();
+            }
+        }
+
+        function updateHeartMeter() {
+            const bar = document.getElementById('heart-meter-bar');
+            const status = document.getElementById('heart-meter-status');
+            if (!bar || !status) return;
+
+            bar.style.width = `${holdProgress}%`;
+            if (holdProgress >= 100) {
+                status.textContent = '💖 My heart is 100% yours forever, Betu! 💖';
+            } else if (holdProgress > 0) {
+                status.textContent = `Sending heartbeat... ${holdProgress}%`;
+            } else {
+                status.textContent = 'Hold the heart orb to fill it with love (0%)';
+            }
+        }
+
+        // ------------------------------------------------------------------
+        // 5. CLICK-TO-SPAWN HEARTS, SPARKLE TRAIL & CELEBRATION SHOWER
+        // ------------------------------------------------------------------
+        let heartsCount = 1;
+        const heartIcons = ['❤️', '💖', '💕', '💗', '💓', '🌸'];
+
+        function spawnHeartAt(x, y) {
+            const heart = document.createElement('div');
+            heart.className = 'click-heart text-xl sm:text-2xl';
+            heart.textContent = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+            heart.style.left = `${x}px`;
+            heart.style.top = `${y}px`;
+            document.body.appendChild(heart);
+
+            heartsCount++;
+            const counterEl = document.getElementById('heart-counter');
+            if (counterEl) counterEl.textContent = heartsCount;
+
+            setTimeout(() => heart.remove(), 1400);
+        }
+
+        function spawnBurst(event) {
+            const x = (event && event.clientX) || window.innerWidth / 2;
+            const y = (event && event.clientY) || window.innerHeight / 2;
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => {
+                    const offsetX = (Math.random() - 0.5) * 95;
+                    const offsetY = (Math.random() - 0.5) * 65;
+                    spawnHeartAt(x + offsetX, y + offsetY);
+                }, i * 55);
+            }
+        }
+
+        function triggerHeartShower() {
+            for (let i = 0; i < 28; i++) {
+                setTimeout(() => {
+                    const randomX = Math.random() * (window.innerWidth - 40) + 20;
+                    const randomY = window.innerHeight * (0.4 + Math.random() * 0.5);
+                    spawnHeartAt(randomX, randomY);
+                }, i * 65);
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('button') || e.target.closest('.envelope-card')) return;
+            spawnHeartAt(e.clientX, e.clientY);
+        });
+
+        let lastSparkleTime = 0;
+        document.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastSparkleTime < 55) return;
+            lastSparkleTime = now;
+
+            const sparkle = document.createElement('div');
+            sparkle.className = 'cursor-sparkle';
+            sparkle.style.left = `${e.clientX}px`;
+            sparkle.style.top = `${e.clientY}px`;
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 800);
+        });
+
+        // ------------------------------------------------------------------
+        // 6. AMBIENT FLOATING PINKISH-CRIMSON BOKEH CIRCLES & PETALS CANVAS
+        // ------------------------------------------------------------------
+        const canvas = document.getElementById('ambient-canvas');
+        const ctx = canvas.getContext('2d');
+        let bokehOrbs = [];
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Soft glowing pinkish-red circles drifting gently in the background
+        class BokehCircle {
+            constructor() {
+                this.reset(true);
+            }
+
+            reset(initial = false) {
+                this.x = Math.random() * canvas.width;
+                this.y = initial ? Math.random() * canvas.height : canvas.height + 80;
+                this.radius = Math.random() * 65 + 35;
+                this.speedY = -(Math.random() * 0.35 + 0.15);
+                this.speedX = (Math.random() - 0.5) * 0.35;
+                this.pulsePhase = Math.random() * Math.PI * 2;
+                const orbColors = [
+                    'rgba(255, 107, 149, 0.16)',
+                    'rgba(225, 29, 72, 0.18)',
+                    'rgba(255, 143, 163, 0.14)',
+                    'rgba(255, 77, 121, 0.15)'
+                ];
+                this.color = orbColors[Math.floor(Math.random() * orbColors.length)];
+            }
+
+            update() {
+                this.x += this.speedX + Math.sin(this.pulsePhase * 0.5) * 0.25;
+                this.y += this.speedY;
+                this.pulsePhase += 0.015;
+
+                if (this.y < -this.radius * 2) {
+                    this.reset(false);
+                }
+            }
+
+            draw() {
+                const currentRadius = this.radius + Math.sin(this.pulsePhase) * 6;
+                const grad = ctx.createRadialGradient(
+                    this.x, this.y, currentRadius * 0.1,
+                    this.x, this.y, currentRadius
+                );
+                grad.addColorStop(0, this.color);
+                grad.addColorStop(1, 'rgba(255, 107, 149, 0)');
+
+                ctx.save();
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, currentRadius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // Delicate floating petals & mini hearts
+        class RomanticParticle {
+            constructor() {
+                this.reset(true);
+            }
+
+            reset(initial = false) {
+                this.x = Math.random() * canvas.width;
+                this.y = initial ? Math.random() * canvas.height : -20;
+                this.size = Math.random() * 6 + 3.5;
+                this.speedY = Math.random() * 0.55 + 0.2;
+                this.speedX = (Math.random() - 0.5) * 0.45;
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.02;
+                this.opacity = Math.random() * 0.4 + 0.15;
+                this.isHeart = Math.random() > 0.6;
+                const colors = ['#FF8FA3', '#FFE5EC', '#FF6B95', '#FFD6E0'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.y * 0.015) * 0.35;
+                this.rotation += this.rotationSpeed;
+
+                if (this.y > canvas.height + 20) {
+                    this.reset(false);
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+
+                if (this.isHeart) {
+                    const s = this.size * 0.65;
+                    ctx.beginPath();
+                    ctx.moveTo(0, s * 0.3);
+                    ctx.bezierCurveTo(-s, -s * 0.5, -s * 1.8, s * 0.6, 0, s * 1.6);
+                    ctx.bezierCurveTo(s * 1.8, s * 0.6, s, -s * 0.5, 0, s * 0.3);
+                    ctx.fill();
+                } else {
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, this.size, this.size * 0.55, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                ctx.restore();
+            }
+        }
+
+        function initAmbient() {
+            bokehOrbs = [];
+            particles = [];
+            const orbCount = Math.min(12, Math.max(6, Math.floor(window.innerWidth / 120)));
+            for (let i = 0; i < orbCount; i++) {
+                bokehOrbs.push(new BokehCircle());
+            }
+            const particleCount = Math.min(34, Math.floor(window.innerWidth / 32));
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new RomanticParticle());
+            }
+        }
+
+        function animateAmbient() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            bokehOrbs.forEach(orb => {
+                orb.update();
+                orb.draw();
+            });
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateAmbient);
+        }
+
+        window.onload = function() {
+            initAmbient();
+            animateAmbient();
+        };
+    </script>
+</body>
+</html>
